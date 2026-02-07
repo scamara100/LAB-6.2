@@ -58,38 +58,18 @@ export const fetchProductReviews = () => {
 export const fetchSalesReport = () => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            const salesReport = { totalSales: 500, unitsSold: 5, averagePrice: 100 };
-            if (Math.random() < 0.8) {
-                resolve(salesReport);
-            } else {
-                reject("Failed to fetch sales report");
+            try {
+                const salesReport = { totalSales: 500, unitsSold: 5, averagePrice: 100 };
+                if (Math.random() < 0.8) {
+                    resolve(salesReport);
+                } else {
+                    reject("Failed to fetch sales report");
+                }
+            } catch (e) {
+                reject(e);
             }
         }, 1000);
     });
 };
 
-fetchProductCatalog()
-    .then((product) => {
-        console.log("Fetched Products:", product);
-        return fetchProductReviews(); // returns a promise object
-    })
-    .then((reviews) => {
-        console.log("Fetched Reviews:", reviews);
-        return fetchSalesReport(); // returns a promise object
-    })
-    .then((sales) => {
-        console.log("Fetched Sales:", sales);
-    })
-    .catch((e) => {
-        if (e instanceof DataError) {
-            console.error("dataError", e);
-        } else if (e instanceof NetworkError) {
-            console.error("NetworkError", e);
-        } else {
-            console.error(e)
-        }
-    })
-    .finally(() => {
-        console.log("API Calls Completed");
-    });
 
